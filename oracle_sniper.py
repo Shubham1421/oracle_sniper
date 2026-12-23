@@ -324,7 +324,7 @@ def run():
                     log(f"#{attempt} rate limited (429) - backing off")
                     wait = RETRY_INTERVAL * 3
                     break
-                if err.code == "LimitExceeded" or "limit" in (err.message or "").lower():
+                if err.code == "LimitExceeded" or "service limit" in (err.message or "").lower():
                     # Quota partly used elsewhere? A smaller size may still fit.
                     log(f"#{attempt} {size}: service limit exceeded")
                     limit_hits += 1

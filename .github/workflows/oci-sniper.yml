@@ -7,8 +7,8 @@ name: OCI A1 Sniper
 
 on:
   schedule:
-    # Backup trigger every 4 hours, offset from the top of the hour (normal runs self-chain).
-    - cron: "17 */4 * * *"
+    # Every 15 min, offset from the top of the hour (GitHub delays or drops more runs at :00).
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,8 @@ concurrency:
 jobs:
   snipe:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    # Extra headroom above RUN_MINUTES (25) so setup and wait_until_running (10m) can finish.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
         with:
@@ -58,7 +59,7 @@ jobs:
           SHAPE_CONFIGS: ${{ vars.SHAPE_CONFIGS }}
           BOOT_VOLUME_GB: ${{ vars.BOOT_VOLUME_GB }}
           DISPLAY_NAME: ${{ vars.DISPLAY_NAME }}
-          RUN_MINUTES: ${{ vars.RUN_MINUTES || '330' }}
+          RUN_MINUTES: ${{ vars.RUN_MINUTES }}
           RETRY_INTERVAL_SECONDS: ${{ vars.RETRY_INTERVAL_SECONDS }}
         run: python oracle_sniper.py
 
@@ -67,9 +68,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow disable oci-sniper.yml --repo "${{ github.repository }}"
-
-      - name: Queue next run (no instance yet)
-        if: success() && steps.snipe.outputs.done != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run oci-sniper.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"

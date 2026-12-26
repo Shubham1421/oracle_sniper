@@ -18,7 +18,7 @@ details. After success the workflow **disables itself**.
 
 1. Checks whether an instance with the same name already exists (if so, it stops).
 2. Auto-detects the availability domain, a public subnet and the latest Ubuntu 24.04 ARM image.
-3. Tries the configured sizes in order, by default `2 OCPU/12 GB` → `1/6`.
+3. Tries the configured sizes in order, by default `1 OCPU/6 GB`.
 4. On "out of capacity" it waits 60 s and retries; on `429 TooManyRequests` it backs off 3x longer.
 5. On success it waits until the instance is `RUNNING`, sends the public IP and OCID **by email
    only**, and disables the workflow.
@@ -80,7 +80,7 @@ Optional **Variables** (same page, *Variables* tab). These are not secret and ar
 |---|---|---|
 | `OCI_REGION` | `ap-mumbai-1` | your home region, e.g. `ap-hyderabad-1`, `eu-frankfurt-1` |
 | `SHAPE` | `VM.Standard.A1.Flex` | instance shape; `VM.Standard.E2.1.Micro` (free AMD) is handy for a test run |
-| `SHAPE_CONFIGS` | `2:12,1:6` | `OCPU:RAM_GB` sizes, tried in order (Flex shapes only) |
+| `SHAPE_CONFIGS` | `1:6` | `OCPU:RAM_GB` sizes, tried in order (Flex shapes only) |
 | `BOOT_VOLUME_GB` | `100` | boot disk size (Always Free total is 200 GB) |
 | `DISPLAY_NAME` | `free-arm-server` | instance name |
 | `RUN_MINUTES` | `25` | how long one run keeps retrying (keep at least 10–15 min below `timeout-minutes: 40`) |

@@ -116,8 +116,8 @@ IMAGE_OCID = env("OCI_IMAGE_OCID")                    # auto-detected if empty
 AVAILABILITY_DOMAIN = env("OCI_AVAILABILITY_DOMAIN")  # auto-detected if empty
 
 SHAPE = env("SHAPE", "VM.Standard.A1.Flex")
-# Tried in order on every attempt: biggest free size first, then smaller ones.
-SHAPE_CONFIGS = parse_shapes(env("SHAPE_CONFIGS", "2:12,1:6"))
+# Tried in order on every attempt (defaults to 1 OCPU / 6 GB only).
+SHAPE_CONFIGS = parse_shapes(env("SHAPE_CONFIGS", "1:6"))
 # Fixed shapes (e.g. VM.Standard.E2.1.Micro) take no size; try them once per attempt.
 IS_FLEX = SHAPE.endswith(".Flex")
 if not IS_FLEX:
